@@ -1,4 +1,4 @@
-# 
+# WeberStateUniversityCS2550Assignment5SQL
 
 
 == We're Using GitHub Under Protest ==
