@@ -1,1 +1,141 @@
+--Kevin Bell
+--Dr. Robert Ball
+--Weber State University
+--Computer Science 2550
+--SQL Database Class
+--Summer 2023
 
+--Problem #1
+SELECT
+    round(AVG(students.tuitionbalance),
+          2)       AS balance,
+    students.state AS st
+FROM
+    students
+GROUP BY
+    students.state
+ORDER BY
+    balance DESC;
+    
+--Problem #2
+SELECT
+    to_char(registration.registrationdate, 'Month') AS regmonth,
+    COUNT(*)                                        AS numstudents
+FROM
+    registration
+GROUP BY
+    to_char(registration.registrationdate, 'Month')
+ORDER BY
+    numstudents;
+--Problem #3
+SELECT
+    location.building      AS build,
+    round(AVG(sections.capacity),
+          3)               AS average,
+    MIN(sections.capacity) AS lowest,
+    MAX(sections.capacity) AS highest
+FROM
+         location
+    JOIN sections ON location.locationid = sections.locationid
+GROUP BY
+    location.building
+ORDER BY
+    location.building;
+
+--Problem #4
+SELECT
+    state    AS st,
+    COUNT(*) AS numstudents
+FROM
+    students
+GROUP BY
+    state
+HAVING
+    COUNT(*) >= 110
+ORDER BY
+    numstudents DESC,
+    state;
+    
+--Problem #5
+SELECT
+    COUNT(sections.sectionid) AS numsections,
+    sections.courseid         AS courseid,
+    courses.subjectcode       AS subj,
+    courses.coursenumber      AS cours
+FROM
+         sections
+    INNER JOIN courses ON sections.courseid = courses.courseid
+GROUP BY
+    sections.courseid,
+    courses.subjectcode,
+    courses.coursenumber
+HAVING
+    COUNT(sections.sectionid) > 15
+ORDER BY
+    COUNT(sections.sectionid) DESC,
+    sections.courseid;
+    
+--Problem #6
+SELECT
+    COUNT(registration.studentid) AS numstudents,
+    professor.firstname           AS firstname,
+    professor.lastname            AS lastname
+FROM
+         professor
+    JOIN sections ON professor.professorid = sections.professorid
+    JOIN registration ON sections.sectionid = registration.sectionid
+GROUP BY
+    professor.firstname,
+    professor.lastname
+HAVING
+    COUNT(registration.studentid) >= 50
+ORDER BY
+    numstudents DESC;
+    
+--Problem #7
+SELECT
+    COUNT(*) AS numsections,
+    firstname,
+    lastname
+FROM
+         students
+    JOIN registration ON students.studentid = registration.studentid
+GROUP BY
+    firstname,
+    lastname
+HAVING
+    COUNT(*) >= 18
+ORDER BY
+    numsections DESC,
+    lastname ASC,
+    firstname ASC;
+    
+--Problem #8
+SELECT
+--this code generates 24 rows. the assignment shows 27 rows. fix the problem
+    c.courseid                  AS courseid,
+    c.subjectcode               AS subj,
+    c.coursenumber              AS cours,
+    round(AVG(s.tuitionbalance),
+          2)                    AS avgbal,
+    COUNT(DISTINCT r.studentid) AS numstudents
+FROM
+--this code generates 24 rows. the assignment shows 27 rows. fix the problem
+         courses c
+    JOIN sections     s ON c.courseid = s.courseid
+    JOIN registration r ON s.sectionid = r.sectionid
+    JOIN students     s ON r.studentid = s.studentid
+GROUP BY
+    c.courseid,
+    c.subjectcode,
+    c.coursenumber
+HAVING AVG(s.tuitionbalance) > 5000
+       AND COUNT(DISTINCT r.studentid) >= 20
+ORDER BY
+    avgbal DESC,
+    --this code generates 24 rows. the assignment shows 27 rows. fix the problem
+    courseid;
+    
+--Problem #9
+
+--Problem #10
