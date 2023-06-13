@@ -134,5 +134,26 @@ ORDER BY
     courseid;
     
 --Problem #9
-
+SELECT
+    COUNT(sections.sectionid) AS numcourses,
+    professor.professorid     AS professorid,
+    professor.firstname       AS firstname,
+    professor.lastname        AS lastname,
+    professor.hiredate        AS hiredate
+FROM
+         professor
+    INNER JOIN sections ON professor.professorid = sections.professorid
+WHERE
+    professor.hiredate > TO_DATE('01-JAN-2018', 'DD-MON-YYYY')
+GROUP BY
+    professor.professorid,
+    professor.firstname,
+    professor.lastname,
+    professor.hiredate
+HAVING
+    COUNT(sections.sectionid) >= 10
+ORDER BY
+    professor.hiredate ASC,
+    numcourses DESC;
+    
 --Problem #10
