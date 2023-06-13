@@ -112,7 +112,6 @@ ORDER BY
     
 --Problem #8
 SELECT
---this code generates 24 rows. the assignment shows 27 rows. fix the problem
     c.courseid                  AS courseid,
     c.subjectcode               AS subj,
     c.coursenumber              AS cours,
@@ -120,20 +119,18 @@ SELECT
           2)                    AS avgbal,
     COUNT(DISTINCT r.studentid) AS numstudents
 FROM
---this code generates 24 rows. the assignment shows 27 rows. fix the problem
          courses c
-    JOIN sections     s ON c.courseid = s.courseid
-    JOIN registration r ON s.sectionid = r.sectionid
-    JOIN students     s ON r.studentid = s.studentid
+    INNER JOIN sections     s ON c.courseid = s.courseid
+    INNER JOIN registration r ON s.sectionid = r.sectionid
+    INNER JOIN students     s ON r.studentid = s.studentid
 GROUP BY
     c.courseid,
     c.subjectcode,
     c.coursenumber
 HAVING AVG(s.tuitionbalance) > 5000
-       AND COUNT(DISTINCT r.studentid) >= 20
+       AND COUNT(r.studentid) >= 20
 ORDER BY
     avgbal DESC,
-    --this code generates 24 rows. the assignment shows 27 rows. fix the problem
     courseid;
     
 --Problem #9
