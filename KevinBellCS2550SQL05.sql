@@ -27,6 +27,7 @@ GROUP BY
     to_char(registration.registrationdate, 'Month')
 ORDER BY
     numstudents;
+
 --Problem #3
 SELECT
     location.building      AS build,
@@ -36,7 +37,7 @@ SELECT
     MAX(sections.capacity) AS highest
 FROM
          location
-    JOIN sections ON location.locationid = sections.locationid
+    INNER JOIN sections ON location.locationid = sections.locationid
 GROUP BY
     location.building
 ORDER BY
@@ -82,8 +83,8 @@ SELECT
     professor.lastname            AS lastname
 FROM
          professor
-    JOIN sections ON professor.professorid = sections.professorid
-    JOIN registration ON sections.sectionid = registration.sectionid
+    INNER JOIN sections ON professor.professorid = sections.professorid
+    INNER JOIN registration ON sections.sectionid = registration.sectionid
 GROUP BY
     professor.firstname,
     professor.lastname
@@ -99,7 +100,7 @@ SELECT
     lastname
 FROM
          students
-    JOIN registration ON students.studentid = registration.studentid
+    INNER JOIN registration ON students.studentid = registration.studentid
 GROUP BY
     firstname,
     lastname
@@ -166,7 +167,7 @@ SELECT
     COUNT(DISTINCT s.sectionid) AS numsections
 FROM
          professor p
-    JOIN sections s ON p.professorid = s.professorid
+    INNER JOIN sections s ON p.professorid = s.professorid
 GROUP BY
     p.professorid,
     p.firstname,
