@@ -157,3 +157,24 @@ ORDER BY
     numcourses DESC;
     
 --Problem #10
+SELECT
+    p.professorid,
+    p.firstname,
+    p.lastname,
+    round(AVG(s.capacity),
+          2)                    AS avgcap,
+    COUNT(DISTINCT s.sectionid) AS numsections
+FROM
+         professor p
+    JOIN sections s ON p.professorid = s.professorid
+GROUP BY
+    p.professorid,
+    p.firstname,
+    p.lastname
+HAVING AVG(s.capacity) > 35
+       AND COUNT(DISTINCT s.sectionid) > 1
+ORDER BY
+    COUNT(DISTINCT s.sectionid),
+    AVG(s.capacity),
+    p.lastname,
+    p.firstname;
