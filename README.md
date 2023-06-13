@@ -7,6 +7,7 @@ Step 1
 Create a sql file named FirstNameLastNameCS2550SQL05.sql. Use your first and last name. Put your name and assignment information at the top of the file in the comments.
 
 Bulletproof your code. Name columns appropriately. Have numbers and dates displayed as shown. Remember to end each statement with a semicolon.
+
 Step 2
 
     Create a query that returns the average student tuition balance per state. Arrange the list by the Average balance in descending order.
