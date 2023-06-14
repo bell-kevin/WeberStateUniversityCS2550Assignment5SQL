@@ -140,7 +140,7 @@ SELECT
     professor.professorid     AS professorid,
     professor.firstname       AS firstname,
     professor.lastname        AS lastname,
-    professor.hiredate        AS hiredate
+    TO_CHAR(professor.hiredate, 'Mon DD YYYY HH:MI AM') AS hiredate
 FROM
          professor
     INNER JOIN sections ON professor.professorid = sections.professorid
@@ -156,7 +156,8 @@ HAVING
 ORDER BY
     professor.hiredate ASC,
     numcourses DESC;
-    
+
+ 
 --Problem #10
 SELECT
     p.professorid,
